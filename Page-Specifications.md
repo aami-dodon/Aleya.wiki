@@ -91,6 +91,16 @@ _This contains **mobile-first wireframes** for all identified screens in Aleya, 
 **Notes:** Uses inline error surfaces per spec.
 
 ### 1.5 Re-authenticate (`/auth/reauth`)
+```
+┌───────────────────────────────┐
+│   Re-authenticate             │
+├───────────────────────────────┤
+│ [ Password ________________ ] │
+│                               │
+│ [ Verify ]        [ Cancel ]  │
+│ Tip: Use magic link instead → │
+└───────────────────────────────┘
+```
 Ensures drafts are safe before sensitive actions (per spec).
 
 ### 1.6 Account Deletion Confirm (`/settings/profile/delete-confirm`)
