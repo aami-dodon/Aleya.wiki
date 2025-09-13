@@ -1,6 +1,6 @@
 *This contains **********mobile-first wireframes********** for all identified screens in Aleya, covering Journaler, Mentor, and Admin flows. Colors follow the light greenish theme defined via Tailwind tokens. Wireframes align with the Frontend Spec (screen inventory, components, navigation, and interaction patterns).*
 
-## 0. Legend & Grid (for ASCII wireframes)
+**Legend & Grid (for ASCII wireframes)**
 
 **Grid scale:** 1 unit = 8px (Tailwind spacing: `1 = 0.25rem`). Target mobile width ≈ 360–390px.
 
