@@ -5,7 +5,7 @@
 - **Privacy‑first:** mentor access is opt‑in and enforced across layers.
 
 
-## 1. Stack (PERN)
+## 1. Stack
 **Frontend:** React 18 + TypeScript, Vite, React Router, Tailwind, shadcn/ui, TanStack Query, RHF + Zod, Recharts.  
 **Backend:** Node.js (Fastify + TypeScript), Zod route schemas, Drizzle ORM (+ drizzle‑kit), BullMQ + Redis (jobs), Nodemailer (SMTP), Pino logging.  
 **Database:** PostgreSQL (managed or Docker). Views/materialized views for analytics.  
@@ -43,7 +43,7 @@
 5. SPA invalidates caches (React Query) → dashboard updates instantly.
 
 
-## 3. Feature Map → APIs → Tables (core)
+## 3. Feature Map
 - **Auth** → `/auth/*` → `users`, `auth_email_verifications`, `auth_password_resets`, `auth_magic_links`.
 - **Mentor Linking** → `/mentors/*` → `mentor_links`.
 - **Entries (Default Form)** → `/entries/*` → `journal_entries`, `emotion_tags`, `entry_emotions`.
@@ -56,7 +56,7 @@
 
 
 
-## 4. Monorepo Layout (feature‑first, but separable later)
+## 4. Monorepo Layout
 ```
 aleya/
 ├─ apps/
@@ -80,7 +80,7 @@ aleya/
 
 
 
-## 5. Backend Structure (Fastify + TS + Drizzle) — module per feature
+## 5. Backend Structure
 ```
 apps/api/
 ├─ src/
@@ -184,7 +184,7 @@ apps/api/
 
 
 
-## 6. Frontend Structure (React + Vite + TS) — feature first
+## 6. Frontend Structure
 ```
 apps/web/
 ├─ src/
@@ -270,7 +270,7 @@ packages/client/
 
 ---
 
-## 9. Docker Compose (home‑host sketch)
+## 9. Docker Compose
 - **Services:** web (static), api, db (`postgres:16`), redis, mailhog (dev), caddy.  
 - **Routing:** Caddy routes `/api/*` → api, `/` → web static.  
 - **Volumes:** for db data and caddy certs.  
@@ -315,13 +315,13 @@ packages/client/
 
 
 
-## 15. Mobile Readiness (later)
+## 15. Mobile Readiness
 - React Native (Expo) can import from `packages/shared` for schemas and from `packages/client` for the SDK.  
 - Auth uses bearer tokens; screens mirror web features where sensible.
 
 
 
-## 16. What to build first (order)
+## 16. What to build first
 1. Auth (signup/login/magic link) + `/users/me`.  
 3. Entries (new + list) + emotions seed.  
 3. Reminders (user timezone) + email sending.  
@@ -339,7 +339,7 @@ packages/client/
 
 
 
-## 18. Glossary (entities)
+## 18. Glossary
 - **Journal Entry:** `mood(1–5)`, `emotions[]`, `note?`, `privacy`.  
 - **Privacy modes:** `MOOD_ONLY`, `SUMMARY`, `FULL`.  
 - **Mentor Link:** mentee ↔ mentor with status `PENDING/ACTIVE/REVOKED`.  
