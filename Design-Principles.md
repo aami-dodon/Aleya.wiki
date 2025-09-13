@@ -1,11 +1,9 @@
-# Goals & Principles
 - **Solo‑friendly:** minimal moving parts, boring tech, fast local dev.
 - **Open source:** clear boundaries, easy to contribute, typed contracts.
 - **Home‑hostable:** runs on a single box via Docker Compose + Caddy.
 - **Mobile‑ready:** React Native can reuse types, schemas, and API client.
 - **Privacy‑first:** mentor access is opt‑in and enforced across layers.
 
----
 
 ## 1) Stack (PERN)
 **Frontend:** React 18 + TypeScript, Vite, React Router, Tailwind, shadcn/ui, TanStack Query, RHF + Zod, Recharts.  
@@ -14,7 +12,6 @@
 **Infra:** Docker Compose (api, web, db, redis, mailhog dev, caddy). Caddy terminates TLS + reverse proxy.  
 **Contracts:** OpenAPI generated from Fastify + Zod → typed SDK for web (and later mobile).
 
----
 
 ## 2) High‑Level Architecture
 ```
@@ -45,7 +42,6 @@
 4. Worker formats email and sends via SMTP (Nodemailer), logs provider id.  
 5. SPA invalidates caches (React Query) → dashboard updates instantly.
 
----
 
 ## 3) Feature Map → APIs → Tables (core)
 - **Auth** → `/auth/*` → `users`, `auth_email_verifications`, `auth_password_resets`, `auth_magic_links`.
@@ -58,7 +54,7 @@
 - **Dashboards** → `/stats/me/*`, `/mentor/*` → views: `aggregate_daily_mood` (matview), `privacy_projected_entries` (view).
 - **Admin** → `/admin/*` → config & oversight (**no raw private content**).
 
----
+
 
 ## 4) Monorepo Layout (feature‑first, but separable later)
 ```
@@ -82,7 +78,7 @@ aleya/
 - `packages/shared` guarantees one source of truth for validation/types.  
 - `packages/client` is generated → no hand‑written HTTP clients.
 
----
+
 
 ## 5) Backend Structure (Fastify + TS + Drizzle) — module per feature
 ```
@@ -186,7 +182,7 @@ apps/api/
 - `repo.ts`: Drizzle queries only; isolated for unit tests and refactors.  
 - Views/materialized views: define via migrations; access via Drizzle SQL when needed.
 
----
+
 
 ## 6) Frontend Structure (React + Vite + TS) — feature first
 ```
@@ -244,7 +240,7 @@ apps/web/
 - Form validation uses the same Zod schemas as backend (imported from `packages/shared`).  
 - UI primitives live under `shared/ui` to keep feature folders lean.
 
----
+
 
 ## 7) Shared Types & Generated Client
 ```
@@ -264,7 +260,7 @@ packages/client/
 - Codegen runs → produces typed SDK.  
 - Web imports SDK per feature; mobile can reuse later.
 
----
+
 
 ## 8) Environments & Secrets
 - `.env.example` with all keys.  
@@ -280,7 +276,7 @@ packages/client/
 - **Volumes:** for db data and caddy certs.  
 - **Backups:** optional nightly `pg_dump` via a sidecar.
 
----
+
 
 ## 10) Auth & Security
 - **Sessions:** Access JWT (15m) + Refresh (14d) in HttpOnly cookies (web). Mobile uses bearer.  
@@ -290,28 +286,26 @@ packages/client/
 - **Input validation:** Zod on every endpoint.  
 - **CORS:** explicit origin allowlist.
 
----
+
 
 ## 11) Jobs & Reminders
 - `reminders.worker.ts` scans `reminder_schedules` by user timezone; enqueues emails for next run.  
 - `emails.worker.ts` sends transactional emails; stores `mentor_notifications` status.  
 - `daily.ts` (node‑cron) seeds scan jobs; BullMQ handles retries/backoff.
 
----
 
 ## 12) Analytics & Dashboards
 - `aggregate_daily_mood` materialized view for quick avg mood and counts per day.  
 - `privacy_projected_entries` SQL view projects mentee entries through privacy rules for mentor dashboards.  
 - Metrics module runs SQL with window functions where needed; cacheable via React Query.
 
----
+
 
 ## 13) Testing Strategy
 - **API:** Vitest + Supertest for feature routes; repo/service unit tests.  
 - **Web:** Vitest + RTL for components; Playwright for happy paths (sign‑in → add entry → mentor notified).  
 - **Fixtures:** seed script under `apps/api/scripts/seed.ts`.
 
----
 
 ## 14) Code Conventions
 - Strict TS, `noImplicitAny` on.  
@@ -319,23 +313,22 @@ packages/client/
 - Controllers thin; business logic in `service.ts`; queries in `repo.ts`.  
 - Pull request checklist: tests pass, migrations included, OpenAPI updated.
 
----
+
 
 ## 15) Mobile Readiness (later)
 - React Native (Expo) can import from `packages/shared` for schemas and from `packages/client` for the SDK.  
 - Auth uses bearer tokens; screens mirror web features where sensible.
 
----
+
 
 ## 16) What to build first (order)
 1. Auth (signup/login/magic link) + `/users/me`.  
-2. Entries (new + list) + emotions seed.  
+3. Entries (new + list) + emotions seed.  
 3. Reminders (user timezone) + email sending.  
 4. Mentor linking + notifications (respect privacy).  
 5. Dashboards (streak, averages, trendline via matview).  
 6. Admin forms (basic create/publish) → assignments → form responses.
 
----
 
 ## 17) Trade‑offs / Rationale
 - **TypeScript:** adds a build step but pays off with shared types & safer refactors.  
