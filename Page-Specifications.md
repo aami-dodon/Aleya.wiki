@@ -182,10 +182,40 @@ Two-step confirm matches destructive action pattern in spec.
 
 
 ### 2.4 Journaler Dashboard (`/dashboard`)
+```
+┌───────────────────────────────┐
+│   Journaler Dashboard         │
+├───────────────────────────────┤
+│ ┌───────────────┐ ┌──────────┐ │
+│ │ StreakWidget  │ │ AvgMood  │ │
+│ │ 🔥 7 days     │ │ 3.8      │ │
+│ └───────────────┘ └──────────┘ │
+│ ┌────────────────────────────┐ │
+│ │ Trendline (30d)            │ │
+│ │  ───╮  ╭──╮     ╭─╮        │ │
+│ │     ╰──╯  ╰─────╯ ╰───     │ │
+│ └────────────────────────────┘ │
+└───────────────────────────────┘
+```
+
+
+
 - Widgets: `<StreakWidget/>`, `<AvgMoodWidget/>`, `<Trendline/>`  
 - Simple trendline + averages as per spec.
 
 ### 2.5 Settings – Profile (`/settings/profile`)
+```
+┌───────────────────────────────┐
+│   Profile                     │
+├───────────────────────────────┤
+│ Avatar  [ change ]            │
+│ Name     [______________]     │
+│ Timezone [ Asia/Kolkata  ▾ ]  │
+│                               │
+│ [ Save ]                      │
+└───────────────────────────────┘
+```
+
 - Includes avatar and timezone via `<TimezonePicker/>`.
 
 ### 2.6 Settings – Reminders (`/settings/reminders`)
