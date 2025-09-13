@@ -270,14 +270,60 @@ Two-step confirm matches destructive action pattern in spec.
 ## 3. Mentor Screens
 
 ### 3.1 Mentor Dashboard (`/mentor`)
+```
+┌───────────────────────────────┐
+│   Mentor Dashboard            │
+├───────────────────────────────┤
+│ [ search… ]  [7d] [30d] [Low] │
+│ ----------------------------- │
+│ • Alex   🔥 Streak: 5     ⋮   │
+│   Last: Sep 12  mood 2        │
+│ • Mira   — Streak: 0      ⋮   │
+│   Last: Sep 09  mood 4        │
+│ ----------------------------- │
+│ Row ⋮: Open • Assign • Privacy│
+└───────────────────────────────┘
+
+```
+
+
+
 - `<SearchInput/>` + **FiltersBar** (7d, 30d, Low mood)  
 - `<MenteeList/>` rows with ⋮ actions  
 **Notes:** Row actions include **Assign Forms** and **Change Privacy**.
 
 ### 3.2 Mentee Detail (`/mentor/mentees/:id`)
+
+```
+┌───────────────────────────────┐
+│   Mentee — Detail             │
+├───────────────────────────────┤
+│ Trend (30d)                   │
+│  ───╮  ╭──╮     ╭─╮           │
+│     ╰──╯  ╰─────╯ ╰───        │
+│ ----------------------------- │
+│ • Sep 12  😀  Summary…  [PRIV]│
+│ • Sep 10  😢  Summary…  [PRIV]│
+└───────────────────────────────┘
+
+```
 - Shows projected entries with `<PrivacyBadge/>`.
 
 ### 3.3 Mentor Alerts (`/mentor/alerts`)
+```
+┌───────────────────────────────┐
+│   Alerts                      │
+├───────────────────────────────┤
+│ Filters: [Type ▾] [7d] [30d]  │
+│ ----------------------------- │
+│ LOW_MOOD  Alex  Sep 12   →    │
+│  “Avg < 2 over 3 days”        │
+│ [ Acknowledge ] [ Resolve ]   │
+└───────────────────────────────┘
+
+```
+
+
 - Uses `<AlertList/>` component.
 ## 4. Admin Screens
 
