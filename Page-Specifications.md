@@ -121,29 +121,63 @@ Two-step confirm matches destructive action pattern in spec.
 ## 2. Journaler Screens
 
 ### 2.1 New Journal Entry (`/journal/new`)
-- **MoodSelector:** (😀 😐 😔 😢 😡)  
-- **EmotionChips:** `[happy] [anxious] [calm]`  
-- `<TextArea Note>`  
-- Inputs: `Sleep / Energy / Activities`  
-- **PrivacyPicker:** (Mood \| Summary \| Full)  
-- **Primary Action:** `[ Save Entry ]`  
-
+┌───────────────────────────────┐
+│   New Journal Entry           │
+├───────────────────────────────┤
+│ Mood: 😀 😐 😔 😢 😡            │
+│ Emotions: [happy] [anxious]   │
+│           [calm] [+ add]      │
+│ Note:                         │
+│ ┌───────────────────────────┐ │
+│ │ write here...             │ │
+│ └───────────────────────────┘ │
+│ Sleep [ __ ]h   Energy [1–5]  │
+│ Activities: [+ add chips ]    │
+│ Privacy: (Mood | Summary | Full)│
+│ [ Save Entry ]                 │
+└───────────────────────────────┘
 **Interaction Flow:** Keyboard shortcut `1–5`; Save → `POST /entries`; success toast.
 
 ### 2.2 Journal List (`/journal`)
 ```
-FiltersBar: [ Today • 7d • 30d ] + EmotionFilter
------------------------------------
-| <EntryCard/>  Sept 12  😀 Note… |
-| ⋮ KebabMenu (Edit/Privacy/Delete)|
------------------------------------
-FAB: + New Entry
+┌───────────────────────────────┐
+│   Journal                     │
+├───────────────────────────────┤
+│ [ Today • 7d • 30d ] [😄  😞] │
+│ ----------------------------- │
+│ Sept 12  😀  Note…       ⋮    │
+│ Sept 11  😐  —           ⋮    │
+│ Sept 10  😢  "tough…"    ⋮    │
+│ ----------------------------- │
+│ [ Load more ]                 │
+└───────────────────────────────┘
 ```
 **Notes:** Matches spec—date pills, emotion filter, pagination, skeleton loaders.
 
 ### 2.3 Forms Hub & Fill (`/forms`, `/forms/:id/fill`)
-- Shows **GLOBAL** + **ASSIGNED** forms.
-- Uses `<FormBuilder/>` render for fill.
+```
+┌───────────────────────────────┐
+│   Forms                       │
+├───────────────────────────────┤
+│ GLOBAL                        │
+│  • Daily Check-in        →    │
+│  • Gratitude             →    │
+│                               │
+│ ASSIGNED TO YOU               │
+│  • CBT Weekly            →    │
+└───────────────────────────────┘
+
+┌───────────────────────────────┐
+│   Form: CBT Weekly            │
+├───────────────────────────────┤
+│ Q1: Scale (1–10)   [ ____ ]   │
+│ Q2: Select          [  v  ]   │
+│ Q3: Notes           (textarea)│
+│                               │
+│ [ Save Response ]             │
+└───────────────────────────────┘
+```
+
 
 ### 2.4 Journaler Dashboard (`/dashboard`)
 - Widgets: `<StreakWidget/>`, `<AvgMoodWidget/>`, `<Trendline/>`  
