@@ -13,15 +13,15 @@ A journaling and mentorship app that helps people reflect on their emotions, bui
 
 ## 2. Users & Roles
 
-### Journaler (Primary)
+### Journaler
 - **Goals:** Build a journaling habit, track emotions/mood, see progress.
 - **Pain points:** Hard to stay consistent; needs accountability.
 
-### Mentor (Secondary)
+### Mentor
 - **Goals:** Support mentees, track red flags, encourage consistency.
 - **Needs:** Simple dashboards, entry summaries, optional notifications.
 
-### Administrator (Third Category)
+### Administrator
 - **Goals:** Manage and oversee the platform.
 - **Responsibilities:** Configure user journeys, manage journal forms, handle user data securely, monitor performance, and onboard mentors.
 
