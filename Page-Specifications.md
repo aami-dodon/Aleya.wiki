@@ -121,6 +121,7 @@ Two-step confirm matches destructive action pattern in spec.
 ## 2. Journaler Screens
 
 ### 2.1 New Journal Entry (`/journal/new`)
+```
 ┌───────────────────────────────┐
 │   New Journal Entry           │
 ├───────────────────────────────┤
@@ -136,6 +137,7 @@ Two-step confirm matches destructive action pattern in spec.
 │ Privacy: (Mood | Summary | Full)│
 │ [ Save Entry ]                 │
 └───────────────────────────────┘
+```
 **Interaction Flow:** Keyboard shortcut `1–5`; Save → `POST /entries`; success toast.
 
 ### 2.2 Journal List (`/journal`)
