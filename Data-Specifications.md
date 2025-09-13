@@ -1,7 +1,7 @@
 _A clean, single source of truth for MVP1 including additional forms. Ordered by real product flow (signup → link mentor → manage forms → assign → submit → notify → dashboard) and normalized section formats._
 
 
-## Tables Summary (ordered by flow)
+## Tables Summary
 
 | # | Table | Purpose |
 |---|-------|---------|
