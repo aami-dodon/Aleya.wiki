@@ -1,6 +1,4 @@
-# Aleya
-
-_A journaling and mentorship app that helps people reflect on their emotions, build habits, and grow with guidance._
+A journaling and mentorship app that helps people reflect on their emotions, build habits, and grow with guidance.
 
 
 ## 1. Vision & Purpose
