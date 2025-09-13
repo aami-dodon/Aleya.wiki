@@ -1,6 +1,4 @@
-# Aleya – API Specification
-
-This document mirrors the format of the Database Tables document, starting with a summary table of APIs, followed by detailed descriptions for each.
+Mirrors the format of the Database Tables document, starting with a summary table of APIs, followed by detailed descriptions for each.
 
 ## APIs Summary (ordered by flow)
 
