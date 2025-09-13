@@ -118,7 +118,7 @@ _A clean, single source of truth for MVP1 including additional forms. Ordered by
 **Indexes & constraints:** `UNIQUE(form_id, key)`; index on (`form_id`, `position`).
 
 
-## 8. form_field_options _(optional)_
+## 8. form_field_options
 **Purpose:** Normalized options for `SELECT`/`MULTISELECT` fields.  
 **Key columns:**  
 - `id` (uuid, pk)  
