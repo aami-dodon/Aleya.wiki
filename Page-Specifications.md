@@ -328,32 +328,152 @@ Two-step confirm matches destructive action pattern in spec.
 ## 4. Admin Screens
 
 ### 4.1 Admin – Users (`/admin/users`)
+```
+┌───────────────────────────────┐
+│   Users                       │
+├───────────────────────────────┤
+│ Name        Email       Role ⋮│
+│ ──────────  ──────────  ───  │
+│ Alex A.     a@x.com    JOUR… ⋮│
+│ Mira M.     m@y.com    MENT… ⋮│
+│ Pat P.      p@z.com    ADMIN ⋮│
+│ ----------------------------- │
+│ [ Prev ]  Page 1/5   [ Next ] │
+└───────────────────────────────┘
+```
+
+
+
 - Uses `<DataTable/>` with sticky header, sort, pagination.
 
 ### 4.2 Admin – Mentors (`/admin/mentors`)
+```
+┌───────────────────────────────┐
+│   Mentors                     │
+├───────────────────────────────┤
+│ Name    Status    Joined   ⋮  │
+│ ─────   ──────    ──────   ─  │
+│ Pat M.  APPROVED  Sep 02  ⋮   │
+│ Lee R.  PENDING   Sep 11  ⋮   │
+│ ----------------------------- │
+│ Row ⋮: Approve • Reject • View│
+└───────────────────────────────┘
+```
+
 - Review, approve/reject with `ConfirmDialog`.
 
 ### 4.3 Admin – Forms (`/admin/forms`)
+
+```
+┌───────────────────────────────┐
+│   Forms                 [ + ] │
+├───────────────────────────────┤
+│ Title       Status   Updated ⋮│
+│ ─────────   ──────   ─────── ─│
+│ Daily CI    PUBLISHED Sep 12 ⋮│
+│ CBT Weekly  DRAFT     Sep 11 ⋮│
+│ ----------------------------- │
+│ Row ⋮: Edit • Duplicate • Pub │
+│        /Unpub • Archive       │
+└───────────────────────────────┘
+```
+
+
 - List with row actions; **Create Form** CTA.
 
 ### 4.4 Admin – Form Detail (`/admin/forms/:id`)
+```
+┌───────────────────────────────┐
+│   Edit Form: CBT Weekly       │
+├───────────────────────────────┤
+│ [ Add field ▾ ]               │
+│ ─ Field: Select   [options]   │
+│ ─ Field: Scale    [1..10] ⠿  │
+│ (drag handles to reorder)     │
+│                               │
+│ [ Publish ]      [ Archive ]  │
+```
+
+
+
 - `<FormBuilder/>` UI: add fields, reorder, publish/archive.
 ## 5. Global / Shared Screens
 
+
+
 ### 5.1 Email Preferences (`/email-preferences`)
+```
+┌───────────────────────────────┐
+│   Email Preferences           │
+├───────────────────────────────┤
+│ [x] Reminders                 │
+│ [x] Mentor notifications      │
+│ [ ] Product updates           │
+│                               │
+│ [ Save ]                      │
+└───────────────────────────────┘
+```
 - Opt-ins, unsubscribe token.
 
 ### 5.2 Legal Pages (`/legal/terms`, `/legal/privacy`)
+```
+┌───────────────────────────────┐
+│   Terms / Privacy             │
+├───────────────────────────────┤
+│  long-form markdown content…  │
+│                               │
+│ [ Back ]                      │
+└───────────────────────────────┘
+```
+
 - Static stubs.
 
 ### 5.3 Error Screens (`/404`, `/500`)
+```
+┌───────────────────────────────┐
+│   404 — Not Found             │
+├───────────────────────────────┤
+│ The page you’re looking for   │
+│ doesn’t exist.                │
+│ [ Go Home ]                   │
+└───────────────────────────────┘
+
+┌───────────────────────────────┐
+│   500 — Something went wrong  │
+├───────────────────────────────┤
+│ Please try again in a moment. │
+│ [ Try Again ]   [ Go Home ]   │
+└───────────────────────────────┘
+```
+
+
 - Friendly messages with CTAs.
 
 ### 5.4 Maintenance/Offline Banner
+```
+┌───────────────────────────────┐
+│ You’re offline. Changes will  │
+│ sync when reconnected.        │
+└───────────────────────────────┘
+```
 - Global overlay; disables destructive actions.
 
 ### 5.5 Dev – Email Preview (`/dev/notifications/mentor-preview`)
+```
+┌───────────────────────────────┐
+│   Mentor Email Preview        │
+├───────────────────────────────┤
+│ [ Generate sample ]           │
+│                               │
+│ Preview (HTML + Text):        │
+│ ┌───────────────────────────┐ │
+│ │ <h1>Aleya Update</h1>…    │ │
+│ └───────────────────────────┘ │
+└───────────────────────────────┘
+```
+
 - Dev/admin-only; used for testing notifications.
+
 ## 6. Navigation Alignment
 - **Journaler:** Tabs → `Journal` \| `Dashboard` \| `Settings` + FAB (+Entry).  
 - **Mentor:** Tabs → `Mentees` \| `Dashboard` \| `Settings`.  
