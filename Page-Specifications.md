@@ -189,12 +189,53 @@ Two-step confirm matches destructive action pattern in spec.
 - Includes avatar and timezone via `<TimezonePicker/>`.
 
 ### 2.6 Settings – Reminders (`/settings/reminders`)
+```
+┌───────────────────────────────┐
+│   Reminders                   │
+├───────────────────────────────┤
+│ Enable     [  ☐  ]            │
+│ Frequency  [ Daily      ▾ ]   │
+│ Time       [ 09 : 00 ]        │
+│ (Timezone: Asia/Kolkata)      │
+│                               │
+│ [ Save ]    Next: Tomorrow 9:00│
+└───────────────────────────────┘
+```
+
 - Uses `<TimezonePicker/>`, toggle, save.
 
 ### 2.7 Settings – Mentor Link (`/settings/mentor`)
+```
+┌───────────────────────────────┐
+│   Mentor                      │
+├───────────────────────────────┤
+│ Invite mentor                 │
+│ [ mentor@email.com ______ ]   │
+│ [ Send invite ]               │
+│                               │
+│ Linked mentors                │
+│ • Pat M.  Status: ACTIVE   ⋮  │
+│   Privacy: (Mood | Summary | Full)│
+│   [ Change privacy ] [ Revoke ]   │
+└───────────────────────────────┘
+```
+
+
 - Invite mentor; set privacy via `<PrivacyPicker/>`.
 
 ### 2.8 Mentor Invite Acceptance (`/mentors/accept`)
+```
+┌───────────────────────────────┐
+│   Accept mentor invitation    │
+├───────────────────────────────┤
+│ Mentor: Pat M.                │
+│                               │
+│ [ Accept ]        [ Decline ] │
+│ Success → Back to dashboard   │
+└───────────────────────────────┘
+```
+
+
 - Success state → CTA back to dashboard.
 ## 3. Mentor Screens
 
