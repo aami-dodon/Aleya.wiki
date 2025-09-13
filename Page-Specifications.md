@@ -479,6 +479,61 @@ Two-step confirm matches destructive action pattern in spec.
 - **Mentor:** Tabs → `Mentees` \| `Dashboard` \| `Settings`.  
 - **Admin:** Tabs → `Users` \| `Mentors` \| `Forms` \| `Settings`.  
 - **Unauth:** `Sign In` \| `Sign Up`.
+### Blueprints
+
+### 6.1 Journaler — Tab Bar
+**Wireframe**
+```
+┌───────────────────────────────┐
+│  Page Title                   │
+├───────────────────────────────┤
+│ (content)                     │
+├───────────────────────────────┤
+│  Journal   Dashboard   Settings│
+│   (●)        (○)         (○)  │
+│            [+ Entry FAB]      │
+└───────────────────────────────┘
+```
+**Notes:** FAB visible on Journal screens; hides on modals.
+
+### 6.2 Mentor — Tab Bar
+**Wireframe**
+```
+┌───────────────────────────────┐
+│  Page Title                   │
+├───────────────────────────────┤
+│ (content)                     │
+├───────────────────────────────┤
+│  Mentees   Dashboard   Settings│
+│    (●)       (○)         (○)  │
+└───────────────────────────────┘
+```
+**Notes:** Filters persist between Mentees and Dashboard.
+
+### 6.3 Admin — Tab Bar
+**Wireframe**
+```
+┌───────────────────────────────┐
+│  Page Title                   │
+├───────────────────────────────┤
+│ (content)                     │
+├───────────────────────────────┤
+│  Users   Mentors   Forms  Settings│
+│   (●)      (○)      (○)     (○) │
+└───────────────────────────────┘
+```
+**Notes:** DataTable state (sort/filter) stored in URL params.
+
+### 6.4 Unauth — Entry Points
+**Wireframe**
+```
+┌───────────────────────────────┐
+│  Welcome to Aleya             │
+├───────────────────────────────┤
+│ [ Sign In ]   [ Create account ]│
+│ Links: Terms • Privacy         │
+└───────────────────────────────┘
+```
 ## 7. Theme (Light Green)
 - `--brand-500: #47b883` (primary buttons)  
 - Accents: `brand-50` backgrounds  
@@ -899,62 +954,7 @@ Two-step confirm matches destructive action pattern in spec.
 ```
 **Components:** `<TextInput/>`, `<PasswordInput/>`, `<TimezonePicker/>`, `<Button/>`  
 **Notes:** Inline validation; redirect by role after `/users/me`.
-## 6. Navigation Alignment — Screen Blueprints
-
-### 6.1 Journaler — Tab Bar
-**Wireframe**
-```
-┌───────────────────────────────┐
-│  Page Title                   │
-├───────────────────────────────┤
-│ (content)                     │
-├───────────────────────────────┤
-│  Journal   Dashboard   Settings│
-│   (●)        (○)         (○)  │
-│            [+ Entry FAB]      │
-└───────────────────────────────┘
-```
-**Notes:** FAB visible on Journal screens; hides on modals.
-
-### 6.2 Mentor — Tab Bar
-**Wireframe**
-```
-┌───────────────────────────────┐
-│  Page Title                   │
-├───────────────────────────────┤
-│ (content)                     │
-├───────────────────────────────┤
-│  Mentees   Dashboard   Settings│
-│    (●)       (○)         (○)  │
-└───────────────────────────────┘
-```
-**Notes:** Filters persist between Mentees and Dashboard.
-
-### 6.3 Admin — Tab Bar
-**Wireframe**
-```
-┌───────────────────────────────┐
-│  Page Title                   │
-├───────────────────────────────┤
-│ (content)                     │
-├───────────────────────────────┤
-│  Users   Mentors   Forms  Settings│
-│   (●)      (○)      (○)     (○) │
-└───────────────────────────────┘
-```
-**Notes:** DataTable state (sort/filter) stored in URL params.
-
-### 6.4 Unauth — Entry Points
-**Wireframe**
-```
-┌───────────────────────────────┐
-│  Welcome to Aleya             │
-├───────────────────────────────┤
-│ [ Sign In ]   [ Create account ]│
-│ Links: Terms • Privacy         │
-└───────────────────────────────┘
-```
-## 7. Theme (Light Green) — Token Snapshot
+### Token Snapshot
 **Wireframe**
 ```
 ┌───────────────────────────────┐
