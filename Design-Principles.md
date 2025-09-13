@@ -5,7 +5,7 @@
 - **Privacy‑first:** mentor access is opt‑in and enforced across layers.
 
 
-## 1) Stack (PERN)
+## 1. Stack (PERN)
 **Frontend:** React 18 + TypeScript, Vite, React Router, Tailwind, shadcn/ui, TanStack Query, RHF + Zod, Recharts.  
 **Backend:** Node.js (Fastify + TypeScript), Zod route schemas, Drizzle ORM (+ drizzle‑kit), BullMQ + Redis (jobs), Nodemailer (SMTP), Pino logging.  
 **Database:** PostgreSQL (managed or Docker). Views/materialized views for analytics.  
@@ -13,7 +13,7 @@
 **Contracts:** OpenAPI generated from Fastify + Zod → typed SDK for web (and later mobile).
 
 
-## 2) High‑Level Architecture
+## 2. High‑Level Architecture
 ```
 +--------------------+         HTTPS          +-----------------------+
 |  React SPA (Vite)  | <--------------------> |   Caddy Reverse Proxy |
@@ -43,7 +43,7 @@
 5. SPA invalidates caches (React Query) → dashboard updates instantly.
 
 
-## 3) Feature Map → APIs → Tables (core)
+## 3. Feature Map → APIs → Tables (core)
 - **Auth** → `/auth/*` → `users`, `auth_email_verifications`, `auth_password_resets`, `auth_magic_links`.
 - **Mentor Linking** → `/mentors/*` → `mentor_links`.
 - **Entries (Default Form)** → `/entries/*` → `journal_entries`, `emotion_tags`, `entry_emotions`.
@@ -56,7 +56,7 @@
 
 
 
-## 4) Monorepo Layout (feature‑first, but separable later)
+## 4. Monorepo Layout (feature‑first, but separable later)
 ```
 aleya/
 ├─ apps/
@@ -80,7 +80,7 @@ aleya/
 
 
 
-## 5) Backend Structure (Fastify + TS + Drizzle) — module per feature
+## 5. Backend Structure (Fastify + TS + Drizzle) — module per feature
 ```
 apps/api/
 ├─ src/
@@ -184,7 +184,7 @@ apps/api/
 
 
 
-## 6) Frontend Structure (React + Vite + TS) — feature first
+## 6. Frontend Structure (React + Vite + TS) — feature first
 ```
 apps/web/
 ├─ src/
@@ -242,7 +242,7 @@ apps/web/
 
 
 
-## 7) Shared Types & Generated Client
+## 7. Shared Types & Generated Client
 ```
 packages/shared/
 ├─ src/
@@ -262,7 +262,7 @@ packages/client/
 
 
 
-## 8) Environments & Secrets
+## 8. Environments & Secrets
 - `.env.example` with all keys.  
 - **Web:** `VITE_API_BASE_URL`.  
 - **API:** `DATABASE_URL`, `REDIS_URL`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `SMTP_*`.  
@@ -270,7 +270,7 @@ packages/client/
 
 ---
 
-## 9) Docker Compose (home‑host sketch)
+## 9. Docker Compose (home‑host sketch)
 - **Services:** web (static), api, db (`postgres:16`), redis, mailhog (dev), caddy.  
 - **Routing:** Caddy routes `/api/*` → api, `/` → web static.  
 - **Volumes:** for db data and caddy certs.  
@@ -278,7 +278,7 @@ packages/client/
 
 
 
-## 10) Auth & Security
+## 10. Auth & Security
 - **Sessions:** Access JWT (15m) + Refresh (14d) in HttpOnly cookies (web). Mobile uses bearer.  
 - **Password hashing:** argon2. **Rate limits** on `/auth/*`.  
 - **RBAC:** `JOURNALER`, `MENTOR`, `ADMIN` gates via route guards.  
@@ -288,26 +288,26 @@ packages/client/
 
 
 
-## 11) Jobs & Reminders
+## 11. Jobs & Reminders
 - `reminders.worker.ts` scans `reminder_schedules` by user timezone; enqueues emails for next run.  
 - `emails.worker.ts` sends transactional emails; stores `mentor_notifications` status.  
 - `daily.ts` (node‑cron) seeds scan jobs; BullMQ handles retries/backoff.
 
 
-## 12) Analytics & Dashboards
+## 12. Analytics & Dashboards
 - `aggregate_daily_mood` materialized view for quick avg mood and counts per day.  
 - `privacy_projected_entries` SQL view projects mentee entries through privacy rules for mentor dashboards.  
 - Metrics module runs SQL with window functions where needed; cacheable via React Query.
 
 
 
-## 13) Testing Strategy
+## 13. Testing Strategy
 - **API:** Vitest + Supertest for feature routes; repo/service unit tests.  
 - **Web:** Vitest + RTL for components; Playwright for happy paths (sign‑in → add entry → mentor notified).  
 - **Fixtures:** seed script under `apps/api/scripts/seed.ts`.
 
 
-## 14) Code Conventions
+## 14. Code Conventions
 - Strict TS, `noImplicitAny` on.  
 - Feature‑first imports; no cross‑feature imports except through `shared/`.  
 - Controllers thin; business logic in `service.ts`; queries in `repo.ts`.  
@@ -315,13 +315,13 @@ packages/client/
 
 
 
-## 15) Mobile Readiness (later)
+## 15. Mobile Readiness (later)
 - React Native (Expo) can import from `packages/shared` for schemas and from `packages/client` for the SDK.  
 - Auth uses bearer tokens; screens mirror web features where sensible.
 
 
 
-## 16) What to build first (order)
+## 16. What to build first (order)
 1. Auth (signup/login/magic link) + `/users/me`.  
 3. Entries (new + list) + emotions seed.  
 3. Reminders (user timezone) + email sending.  
@@ -330,16 +330,16 @@ packages/client/
 6. Admin forms (basic create/publish) → assignments → form responses.
 
 
-## 17) Trade‑offs / Rationale
+## 17. Trade‑offs / Rationale
 - **TypeScript:** adds a build step but pays off with shared types & safer refactors.  
 - **Drizzle over Prisma:** smaller runtime, SQL‑first, great DX; Prisma would also work.  
 - **React SPA (Vite) over SSR:** simpler home hosting; can add PWA later for offline.  
 - **BullMQ:** reliable reminder/email delivery; Redis is lightweight and common.  
 - **SQL views:** defense‑in‑depth for privacy; keeps mentor dashboards fast and correct.
 
----
 
-## 18) Glossary (entities)
+
+## 18. Glossary (entities)
 - **Journal Entry:** `mood(1–5)`, `emotions[]`, `note?`, `privacy`.  
 - **Privacy modes:** `MOOD_ONLY`, `SUMMARY`, `FULL`.  
 - **Mentor Link:** mentee ↔ mentor with status `PENDING/ACTIVE/REVOKED`.  
