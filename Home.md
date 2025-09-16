@@ -94,3 +94,9 @@ A journaling and mentorship app that helps people reflect on their emotions, bui
 - **Safeguards:** Optional detection for crisis-related keywords to flag emergencies without exposing private details.
 - **Lifecycle Management:** Users (journalers and mentors) can deactivate or delete accounts; data is archived or erased accordingly.
 - **Notifications:** Support for email, push, or in-app notifications based on user preferences.
+
+## 7. Design Principles (inspired by Aleya’s vision)
+
+- Holistic Layout: Tree-inspired visual metaphors — roots (self-care/journaling), trunk (growth/habits), branches (learning/relationships), and fruits (creative expression).
+- Calm Aesthetic: Soft color palette (muted blues/greens, warm neutrals), rounded edges, minimal clutter.
+- Accessible & Responsive: Mobile-first design, smooth transitions, readable typography.
