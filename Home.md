@@ -31,7 +31,7 @@ A journaling and mentorship app that helps people reflect on their emotions, bui
 
 ### Journal Entry Forms
 - A collection of customizable forms, not just one template.
-- **Default form:** mood (1–5), emotions/tags, free text — available to everyone; no mentor required.
+- **Default form:** Mood (happy/loved/proud/relaxed/tired/anxious/angry/sad), What caused today's emotions (free text) , What did I learn today (free text).
 - **Optional fields:** sleep, energy, activities.
 - **Mentor-assigned forms:** mentors can assign additional or specialized forms only after both accept the mentor link.
 
