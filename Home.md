@@ -1,5 +1,3 @@
-# Aleya Project Wiki
-
 ## Architecture overview
 
 - **Monorepo layout** – `backend/` hosts the Express API, `frontend/` contains the React client, and `docker-compose.yml` wires both services for local development convenience.
